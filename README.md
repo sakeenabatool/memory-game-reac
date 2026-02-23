@@ -1,16 +1,37 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# React Memory Game
+##  Project Overview
+A browser-based Memory Card Game built using React.js. The game includes five progressively
+challenging levels that increase in complexity. Players flip cards to find matching pairs while
+tracking score, moves, and level progression.
+##  Features
+• Built with React Functional Components
+• Uses React Hooks (useState, useEffect)
+• 5 Progressive Difficulty Levels
+• Dynamic Card Shuffling
+• Score & Move Counter
+• Win Detection Logic
+• Play Again Functionality
+• Automatic Level Progression
+• Responsive UI Design
+##  Game Levels
+• Level 1 – Beginner: Small grid with limited card pairs.
+• Level 2 – Easy: Increased number of pairs with random layout.
+• Level 3 – Medium: More cards and higher memory challenge.
+• Level 4 – Hard: Large grid requiring strong recall accuracy.
+• Level 5 – Expert: Maximum complexity and highest difficulty.
+##  Installation & Setup
+• Clone the repository.
+• Navigate to the project directory.
+• Run npm install to install dependencies.
+• Run npm start to launch the development server.
+• Open http://localhost:3000 in your browser.
+## ■■ Technologies Used
+• React.js
+• JavaScript (ES6+)
+• CSS
+• Node.js
+• npm
+## ■■■ Author
+Sakeena Batool
+Software Engineering Student
+Frontend & AI/ML Enthusiast
