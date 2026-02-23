@@ -1,0 +1,218 @@
+/* ---------- CSS RESET ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- ROOT THEME ---------- */
+:root {
+  --bg-main: #fde9c9; /* warm beige */
+  --bg-card: #fff3dd; /* soft card background */
+  --accent: #f4b266; /* peach/orange accent */
+  --accent-dark: #e59b4e;
+  --text-main: #4a3b2a; /* soft brown text */
+  --text-muted: #8a735b;
+  --border-soft: #f0d7b2;
+  --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- BODY ---------- */
+body {
+  font-family:
+    "Poppins",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background: linear-gradient(180deg, #fde9c9 0%, #fbd9a8 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- APP WRAPPER ---------- */
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+/* ---------- GAME HEADER ---------- */
+.game-header {
+  background-color: var(--bg-card);
+  border-radius: 24px;
+  padding: 2rem 2.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid var(--border-soft);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ---------- TITLE ---------- */
+.game-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- STATS ---------- */
+.stats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.stat-item {
+  background-color: #fff;
+  padding: 0.8rem 1.4rem;
+  border-radius: 16px;
+  min-width: 120px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid var(--border-soft);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+/* ---------- OPTIONAL: HOVER EFFECT ---------- */
+.stat-item:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .game-header {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .stats {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ---------- BOARD GRID ---------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+
+  width: min(90vw, 600px);
+  height: min(65vh, 560px);
+
+  margin: 0 auto;
+}
+
+/* ---------- CARD ---------- */
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  border-radius: 18px;
+  cursor: pointer;
+  perspective: 800px;
+  user-select: none; /* prevents text selection */
+  caret-color: transparent; /* hides blinking cursor */
+  outline: none;
+}
+
+/* ---------- CARD SIDES ---------- */
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  color: rgb(241, 225, 208);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+  font-size: 2.5rem;
+  font-weight: 600;
+
+  border: 2px solid var(--border-soft);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+
+  transition: transform 0.5s ease;
+  backface-visibility: hidden;
+}
+
+/* front (hidden side) */
+.card-front {
+  background: linear-gradient(145deg, #ffd9a8, #f4b266);
+}
+
+/* back (revealed content) */
+.card-back {
+  background: #fff8ec;
+  color: var(--text-main);
+  transform: rotateY(180deg);
+}
+
+/* hover animation */
+.card:hover {
+  transform: translateY(-3px);
+  transition: transform 0.2s ease;
+}
+
+.reset-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #444;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.reset-btn:hover {
+  background-color: #333;
+}
+
+.reset-btn:active {
+  transform: scale(0.96);
+}
+
+.card.matched {
+  opacity: 0.6;
+  filter: grayscale(30%);
+  cursor: default;
+  transform: scale(0.98);
+}
+
+/* ---------- FLIP STATE ---------- */
+.card.flipped .card-front {
+  transform: rotateY(180deg);
+}
+
+.card.flipped .card-back {
+  transform: rotateY(360deg);
+}
